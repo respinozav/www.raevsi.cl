@@ -46,12 +46,15 @@ jobs:
         run: |
           ssh "${{ vars.AWS_USERNAME }}@${{ vars.AWS_HOST }}" '
             set -e
-            TARGET="/var/www/www.raevsi.cl"
+            NGINX_ROOT=$(awk "/server_name.*raevsi\\.cl/{f=1} f && /^[[:space:]]*root[[:space:]]+/{gsub(/;/,\"\",\$2); print \$2; exit}" /etc/nginx/sites-enabled/* /etc/nginx/conf.d/* 2>/dev/null || true)
+            TARGET="${NGINX_ROOT:-/var/www/www.raevsi.cl}"
+            echo "Deploying dist to: $TARGET"
             if sudo -n true 2>/dev/null; then
               sudo mkdir -p "$TARGET"
               sudo find "$TARGET" -mindepth 1 -maxdepth 1 ! -name ".git" -exec rm -rf {} +
               sudo cp -rf /tmp/raevsi-dist/. "$TARGET/"
               sudo chown -R www-data:www-data "$TARGET" 2>/dev/null || true
+              sudo systemctl reload nginx 2>/dev/null || true
             else
               mkdir -p "$TARGET"
               find "$TARGET" -mindepth 1 -maxdepth 1 ! -name ".git" -exec rm -rf {} +
