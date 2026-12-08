@@ -11,6 +11,7 @@ export default function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
+        title="Contactar por WhatsApp"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path
@@ -18,7 +19,6 @@ export default function FloatingActions() {
             fill="currentColor"
           />
         </svg>
-        <span>WhatsApp</span>
       </a>
 
       <button
