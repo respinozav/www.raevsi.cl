@@ -63,7 +63,7 @@ jobs:
               in_srv && /^[[:space:]]*\}/ { in_srv=0 }
             '\'' /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf /etc/nginx/nginx.conf 2>/dev/null) | head -n1 || true )
 
-            LIVE_INDEX=$( (sudo -n grep -rl "index-Dp1w4qtL.js" /var/www /usr/share/nginx /srv /home /opt 2>/dev/null || grep -rl "index-Dp1w4qtL.js" /var/www /usr/share/nginx /srv /home /opt 2>/dev/null) | grep "/index\.html$" | head -n1 || true )
+            LIVE_INDEX=$( (sudo -n find /var/www /usr/share/nginx /srv /home /opt -maxdepth 5 -name "index.html" -exec grep -l "index-Dp1w4qtL.js" {} + 2>/dev/null || find /var/www /usr/share/nginx /srv /home /opt -maxdepth 5 -name "index.html" -exec grep -l "index-Dp1w4qtL.js" {} + 2>/dev/null) | head -n1 || true )
 
             if [ -n "$LIVE_INDEX" ]; then
               TARGET=$(dirname "$LIVE_INDEX")
