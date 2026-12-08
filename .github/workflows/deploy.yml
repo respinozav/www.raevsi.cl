@@ -46,8 +46,14 @@ jobs:
         run: |
           ssh "${{ vars.AWS_USERNAME }}@${{ vars.AWS_HOST }}" '
             set -e
-            NGINX_ROOT=$(awk "/server_name.*raevsi\\.cl/{f=1} f && /^[[:space:]]*root[[:space:]]+/{gsub(/;/,\"\",\$2); print \$2; exit}" /etc/nginx/sites-enabled/* /etc/nginx/conf.d/* 2>/dev/null || true)
-            TARGET="${NGINX_ROOT:-/var/www/www.raevsi.cl}"
+            echo "=== Nginx config ==="
+            sudo grep -rnE "server_name|root |proxy_pass" /etc/nginx/sites-enabled /etc/nginx/conf.d /etc/nginx/nginx.conf 2>/dev/null || grep -rnE "server_name|root |proxy_pass" /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null || true
+            OLD_INDEX=$( (sudo grep -rl "hero-raevsi.jpg" /var/www /usr/share/nginx /srv 2>/dev/null || grep -rl "hero-raevsi.jpg" /var/www /usr/share/nginx /srv 2>/dev/null) | head -n1 || true )
+            if [ -n "$OLD_INDEX" ]; then
+              TARGET=$(dirname "$OLD_INDEX")
+            else
+              TARGET="/var/www/www.raevsi.cl"
+            fi
             echo "Deploying dist to: $TARGET"
             if sudo -n true 2>/dev/null; then
               sudo mkdir -p "$TARGET"
