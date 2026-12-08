@@ -3,23 +3,14 @@ import { useEffect } from "react";
 const CARD_SELECTOR =
   ".service-card, .client-card, .stat-card, .timeline-step, .about-card, .faq-item";
 
-function replaySection(section) {
-  if (!section) return;
-  section.classList.remove("in-view");
-  void section.offsetWidth;
-  window.requestAnimationFrame(() => {
-    section.classList.add("in-view");
-  });
-}
-
 export function useIntersectionFade() {
   useEffect(() => {
     const sections = document.querySelectorAll("main section[id]");
     let navigatingId = null;
     let navTimeout = null;
 
-    // Solo observamos <section> (sin transform) para evitar cualquier pestañeo al animar los hijos
-    const sectionObserver = new IntersectionObserver(
+    // Observer de entrada: activa la animación cuando la sección entra con margen seguro
+    const enterObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const el = entry.target;
@@ -27,25 +18,37 @@ export function useIntersectionFade() {
             el.classList.add("in-view");
             return;
           }
-          if (el.id === navigatingId) return;
+          if (!entry.isIntersecting || el.id === navigatingId) return;
 
-          if (entry.isIntersecting) {
-            if (!el.classList.contains("in-view")) {
-              el.classList.add("in-view");
-              window.dispatchEvent(
-                new CustomEvent("raev:section-enter", { detail: { id: el.id } })
-              );
-            }
-          } else {
-            // Al salir completamente (arriba o abajo), se resetea para animar al subir y bajar
+          if (!el.classList.contains("in-view")) {
+            el.classList.add("in-view");
+            window.dispatchEvent(
+              new CustomEvent("raev:section-enter", { detail: { id: el.id } })
+            );
+          }
+        });
+      },
+      { threshold: 0.04, rootMargin: "-4% 0px -4% 0px" }
+    );
+
+    // Observer de salida con histéresis (+140px) para evitar cualquier pestañeo en los bordes
+    const exitObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target;
+          if (el.id === "inicio" || el.id === navigatingId) return;
+          if (!entry.isIntersecting) {
             el.classList.remove("in-view");
           }
         });
       },
-      { threshold: 0.03 }
+      { threshold: 0, rootMargin: "140px 0px 140px 0px" }
     );
 
-    sections.forEach((sec) => sectionObserver.observe(sec));
+    sections.forEach((sec) => {
+      enterObserver.observe(sec);
+      exitObserver.observe(sec);
+    });
 
     const onNavigateSection = (event) => {
       const id = event.detail?.id;
@@ -57,9 +60,11 @@ export function useIntersectionFade() {
       if (navTimeout) window.clearTimeout(navTimeout);
       navTimeout = window.setTimeout(() => {
         navigatingId = null;
-      }, 1100);
+      }, 1000);
 
-      replaySection(targetSection);
+      if (!targetSection.classList.contains("in-view")) {
+        targetSection.classList.add("in-view");
+      }
       window.dispatchEvent(
         new CustomEvent("raev:section-enter", {
           detail: { id, fromMenu: true }
@@ -103,7 +108,8 @@ export function useIntersectionFade() {
     document.addEventListener("pointerout", onPointerOut, { passive: true });
 
     return () => {
-      sectionObserver.disconnect();
+      enterObserver.disconnect();
+      exitObserver.disconnect();
       if (navTimeout) window.clearTimeout(navTimeout);
       window.removeEventListener("raev:navigate-section", onNavigateSection);
       document.removeEventListener("pointermove", onPointerMove);
