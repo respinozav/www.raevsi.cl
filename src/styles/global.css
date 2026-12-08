@@ -1253,148 +1253,144 @@ h3 {
 /* ================= ANIMACIONES 3D DE EMERGENCIA NEURONAL ================= */
 .fade-up {
   opacity: 0;
-  transform: perspective(750px) translate3d(var(--nx, 0px), var(--ny, 20px), var(--nz, -500px)) scale(0.54) rotateX(var(--rx, 10deg)) rotateY(var(--ry, 0deg));
+  transform: perspective(520px) translate3d(var(--nx, 0px), var(--ny, 24px), var(--nz, -850px)) scale(0.36) rotateX(var(--rx, 14deg)) rotateY(var(--ry, 0deg));
   transform-origin: center center;
   backface-visibility: hidden;
   transition:
-    opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.35s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 1.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.55s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
 }
 
 .fade-up.visible {
   opacity: 1;
-  transform: perspective(750px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
+  transform: perspective(520px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
 }
 
-/* Trayectorias 3D distintas por sección (desde distintos lados de la red neuronal) */
+/* Trayectorias 3D profundas por sección (desde aún más adentro de la red neuronal) */
 #sobre-mi {
-  --nx: -110px;
-  --ny: 16px;
-  --nz: -500px;
-  --rx: 6deg;
-  --ry: 10deg;
+  --nx: -150px;
+  --ny: 20px;
+  --nz: -850px;
+  --rx: 8deg;
+  --ry: 15deg;
 }
 
 #servicios {
-  --nx: 110px;
-  --ny: 16px;
-  --nz: -500px;
-  --rx: 6deg;
-  --ry: -10deg;
+  --nx: 150px;
+  --ny: 20px;
+  --nz: -850px;
+  --rx: 8deg;
+  --ry: -15deg;
 }
 
 #tecnologias {
   --nx: 0px;
-  --ny: -70px;
-  --nz: -520px;
-  --rx: -10deg;
+  --ny: -95px;
+  --nz: -880px;
+  --rx: -14deg;
   --ry: 0deg;
 }
 
 #proyectos {
-  --nx: -95px;
-  --ny: 60px;
-  --nz: -520px;
-  --rx: 8deg;
-  --ry: 8deg;
+  --nx: -130px;
+  --ny: 80px;
+  --nz: -860px;
+  --rx: 12deg;
+  --ry: 12deg;
 }
 
 #por-que-raev {
-  --nx: 95px;
-  --ny: 60px;
-  --nz: -520px;
-  --rx: 8deg;
-  --ry: -8deg;
+  --nx: 130px;
+  --ny: 80px;
+  --nz: -860px;
+  --rx: 12deg;
+  --ry: -12deg;
 }
 
 #proceso {
-  --nx: -125px;
+  --nx: -165px;
   --ny: 0px;
-  --nz: -540px;
+  --nz: -900px;
   --rx: 0deg;
-  --ry: 12deg;
+  --ry: 16deg;
 }
 
 #faq {
   --nx: 0px;
-  --ny: 75px;
-  --nz: -520px;
-  --rx: 10deg;
+  --ny: 100px;
+  --nz: -880px;
+  --rx: 14deg;
   --ry: 0deg;
 }
 
-/* El texto de cada sección emerge lentamente desde su lado de la red neuronal */
+/* El texto de cada sección emerge desde aún más adentro de la red neuronal */
 .section:not(#inicio) .section-heading .eyebrow,
 .section:not(#inicio) .section-heading h2,
 .section:not(#inicio) .section-heading p:not(.eyebrow) {
   opacity: 0;
-  filter: blur(14px);
-  transform: perspective(750px) translate3d(var(--nx, 0px), var(--ny, 14px), var(--nz, -480px)) scale(0.56) rotateX(var(--rx, 8deg)) rotateY(var(--ry, 0deg));
+  transform: perspective(520px) translate3d(var(--nx, 0px), var(--ny, 18px), var(--nz, -820px)) scale(0.38) rotateX(var(--rx, 10deg)) rotateY(var(--ry, 0deg));
   transform-origin: center center;
+  backface-visibility: hidden;
   transition:
-    opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.15s ease,
-    letter-spacing 1.35s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.55s cubic-bezier(0.16, 1, 0.3, 1),
+    letter-spacing 1.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .section:not(#inicio) .section-heading h2 {
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .section:not(#inicio).in-view .section-heading .eyebrow {
   opacity: 1;
-  filter: blur(0);
-  transform: perspective(750px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
-  transition-delay: 0.06s;
+  transform: perspective(520px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
+  transition-delay: 0.05s;
 }
 
 .section:not(#inicio).in-view .section-heading h2 {
   opacity: 1;
-  filter: blur(0);
   letter-spacing: -0.02em;
-  transform: perspective(750px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
-  transition-delay: 0.18s;
+  transform: perspective(520px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
+  transition-delay: 0.16s;
 }
 
 .section:not(#inicio).in-view .section-heading p:not(.eyebrow) {
   opacity: 1;
-  filter: blur(0);
-  transform: perspective(750px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
-  transition-delay: 0.32s;
+  transform: perspective(520px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
+  transition-delay: 0.28s;
 }
 
 @media (max-width: 640px) {
   #sobre-mi,
   #proyectos,
   #proceso {
-    --nx: -42px;
-    --nz: -220px;
-    --ry: 6deg;
+    --nx: -55px;
+    --nz: -380px;
+    --ry: 8deg;
   }
 
   #servicios,
   #por-que-raev {
-    --nx: 42px;
-    --nz: -220px;
-    --ry: -6deg;
+    --nx: 55px;
+    --nz: -380px;
+    --ry: -8deg;
   }
 
   #tecnologias,
   #faq {
     --nx: 0px;
-    --nz: -220px;
+    --nz: -380px;
   }
 
   .fade-up {
-    transform: perspective(600px) translate3d(var(--nx, 0px), 14px, var(--nz, -220px)) scale(0.72);
+    transform: perspective(500px) translate3d(var(--nx, 0px), 16px, var(--nz, -380px)) scale(0.56);
   }
 
   .section:not(#inicio) .section-heading .eyebrow,
   .section:not(#inicio) .section-heading h2,
   .section:not(#inicio) .section-heading p:not(.eyebrow) {
-    transform: perspective(600px) translate3d(var(--nx, 0px), 10px, -200px) scale(0.74);
+    transform: perspective(500px) translate3d(var(--nx, 0px), 12px, -340px) scale(0.58);
   }
 }
 
