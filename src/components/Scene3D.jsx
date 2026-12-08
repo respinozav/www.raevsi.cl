@@ -447,13 +447,13 @@ export default function Scene3D() {
       corePointLight.intensity = 3.0 + burst * 2.2;
       innerMat.emissiveIntensity = 0.58 + burst * 0.45;
 
-      // Inmersión de cámara a través de la red neuronal al hacer scroll
-      const targetCamX = state.mouseX * 0.65 + Math.sin(s * Math.PI * 2) * 0.55;
+      // Inmersión de cámara a través de la red neuronal al hacer scroll y en pulsos de sección
+      const targetCamX = state.mouseX * 0.7 + Math.sin(s * Math.PI * 2) * 0.6;
       const targetCamY = state.mouseY * 0.45 - s * 0.4;
-      const targetCamZ = 9.2 - Math.sin(s * Math.PI) * 1.65;
-      camera.position.x += (targetCamX - camera.position.x) * 0.05;
-      camera.position.y += (targetCamY - camera.position.y) * 0.05;
-      camera.position.z += (targetCamZ - camera.position.z) * 0.05;
+      const targetCamZ = 8.9 - Math.sin(s * Math.PI) * 2.1 - burst * 0.65;
+      camera.position.x += (targetCamX - camera.position.x) * 0.055;
+      camera.position.y += (targetCamY - camera.position.y) * 0.055;
+      camera.position.z += (targetCamZ - camera.position.z) * 0.055;
       camera.lookAt(0, -s * 0.25, 0);
 
       // Coreografía del núcleo central
