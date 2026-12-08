@@ -113,6 +113,7 @@ main,
 .footer {
   position: relative;
   z-index: 1;
+  overflow-x: clip;
 }
 
 /* Contenedor principal reutilizable */
@@ -125,6 +126,20 @@ main,
 .section {
   padding: 96px 0;
   position: relative;
+  overflow-x: clip;
+}
+
+.hero-content,
+.about-card,
+.service-card,
+.client-card,
+.stat-card,
+.timeline-step,
+.faq-item,
+.footer-brand,
+.footer-contact,
+.footer-social {
+  min-width: 0;
 }
 
 /* Conexión neuronal fina entre secciones */
@@ -1135,6 +1150,7 @@ h3 {
 }
 
 .footer-contact-list a {
+  overflow-wrap: anywhere;
   transition: color var(--transition);
 }
 
@@ -1452,7 +1468,7 @@ h3 {
   }
 
   .hero-stage {
-    min-height: 220px;
+    min-height: 120px;
   }
 
   .clients-grid,
@@ -1503,6 +1519,9 @@ h3 {
     right: 0;
     width: min(78vw, 320px);
     height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    gap: 18px;
     background: rgba(5, 8, 17, 0.94);
     backdrop-filter: blur(18px);
     border-left: 1px solid var(--color-border);
@@ -1518,16 +1537,20 @@ h3 {
     transform: translateX(0);
   }
 
-  .hero-metrics {
-    grid-template-columns: 1fr;
-  }
-
   .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
+  .hero-stage {
+    display: none;
+  }
+
+  .hero-metrics {
+    grid-template-columns: 1fr;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 26px;
@@ -1626,6 +1649,21 @@ h3 {
 
   .timeline {
     grid-template-columns: 1fr;
+  }
+
+  .tech-badge {
+    padding: 9px 14px;
+    font-size: 0.86rem;
+  }
+
+  .social-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .social-links a {
+    justify-content: center;
   }
 
   .floating-whatsapp {
