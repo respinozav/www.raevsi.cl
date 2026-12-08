@@ -126,17 +126,17 @@ main,
   position: relative;
 }
 
-/* Conexión neuronal entre secciones */
+/* Conexión neuronal fina entre secciones */
 .section:not(#inicio)::before {
   content: "";
   position: absolute;
-  top: -34px;
+  top: -28px;
   left: 50%;
-  width: 2px;
-  height: 68px;
+  width: 1px;
+  height: 56px;
   transform: translateX(-50%) scaleY(0.2);
   transform-origin: top center;
-  background: linear-gradient(180deg, transparent 0%, var(--color-cyan) 65%, var(--color-indigo) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 240, 255, 0.65) 70%, rgba(99, 102, 241, 0.8) 100%);
   opacity: 0;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
   pointer-events: none;
@@ -146,14 +146,14 @@ main,
 .section:not(#inicio)::after {
   content: "";
   position: absolute;
-  top: 28px;
+  top: 25px;
   left: 50%;
-  width: 12px;
-  height: 12px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   transform: translateX(-50%) scale(0.3);
-  background: var(--color-cyan);
-  box-shadow: 0 0 18px var(--color-cyan), 0 0 38px rgba(99, 102, 241, 0.85);
+  background: #67e8f9;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 22px rgba(99, 102, 241, 0.55);
   opacity: 0;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
   pointer-events: none;
@@ -161,23 +161,23 @@ main,
 }
 
 .section:not(#inicio).in-view::before {
-  opacity: 0.85;
+  opacity: 0.65;
   transform: translateX(-50%) scaleY(1);
 }
 
 .section:not(#inicio).in-view::after {
-  opacity: 1;
+  opacity: 0.9;
   transform: translateX(-50%) scale(1);
-  animation: synapseNodePulse 2.2s ease-in-out infinite;
+  animation: synapseNodePulse 2.8s ease-in-out infinite;
 }
 
 @keyframes synapseNodePulse {
   0%,
   100% {
-    box-shadow: 0 0 14px var(--color-cyan), 0 0 28px rgba(99, 102, 241, 0.7);
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.65), 0 0 18px rgba(99, 102, 241, 0.45);
   }
   50% {
-    box-shadow: 0 0 24px var(--color-cyan), 0 0 48px rgba(0, 240, 255, 0.9);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.95), 0 0 28px rgba(0, 240, 255, 0.6);
   }
 }
 
@@ -668,10 +668,49 @@ h3 {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at top right, rgba(0, 240, 255, 0.08), transparent 60%);
+  background: radial-gradient(
+    260px circle at var(--mx, 80%) var(--my, 20%),
+    rgba(0, 240, 255, 0.14),
+    rgba(99, 102, 241, 0.06) 45%,
+    transparent 75%
+  );
   opacity: 0;
   transition: opacity var(--transition);
   pointer-events: none;
+}
+
+/* Halo neuronal reactivo al cursor en cards interactivas */
+.client-card,
+.stat-card,
+.timeline-step,
+.about-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.client-card::before,
+.stat-card::before,
+.timeline-step::before,
+.about-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 240, 255, 0.12),
+    rgba(99, 102, 241, 0.05) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+.client-card:hover::before,
+.stat-card:hover::before,
+.timeline-step:hover::before,
+.about-card:hover::before {
+  opacity: 1;
 }
 
 .service-card:hover {

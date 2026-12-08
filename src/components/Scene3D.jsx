@@ -79,9 +79,11 @@ export default function Scene3D() {
         outerGeo,
         new THREE.PointsMaterial({
           color: 0xa5f3fc,
-          size: 0.08,
+          size: 0.055,
           transparent: true,
-          opacity: 0.9
+          opacity: 0.85,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
         })
       )
     );
@@ -193,15 +195,17 @@ export default function Scene3D() {
     const neuralPoints = new THREE.Points(
       neuralGeo,
       new THREE.PointsMaterial({
-        size: 0.095,
+        size: 0.055,
         vertexColors: true,
         transparent: true,
-        opacity: 0.9
+        opacity: 0.78,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
       })
     );
     neuralGroup.add(neuralPoints);
 
-    // Conexiones sinápticas de la red neuronal
+    // Conexiones sinápticas finas de la red neuronal
     const maxSynapses = nodeCount * 5;
     const synapsePositions = new Float32Array(maxSynapses * 6);
     const synapseGeo = new THREE.BufferGeometry();
@@ -214,15 +218,17 @@ export default function Scene3D() {
     const synapseLines = new THREE.LineSegments(
       synapseGeo,
       new THREE.LineBasicMaterial({
-        color: 0x0ea5e9,
+        color: 0x38bdf8,
         transparent: true,
-        opacity: 0.24
+        opacity: 0.14,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
       })
     );
     neuralGroup.add(synapseLines);
 
-    // Pulsos de datos viajando por la red neuronal
-    const pulseCount = isMobile ? 14 : 28;
+    // Pulsos finos de datos viajando por la red neuronal
+    const pulseCount = isMobile ? 16 : 32;
     const pulsePositions = new Float32Array(pulseCount * 3);
     const pulseGeo = new THREE.BufferGeometry();
     pulseGeo.setAttribute(
@@ -232,10 +238,12 @@ export default function Scene3D() {
     const pulsePoints = new THREE.Points(
       pulseGeo,
       new THREE.PointsMaterial({
-        color: 0x00f0ff,
-        size: 0.14,
+        color: 0x67e8f9,
+        size: 0.085,
         transparent: true,
-        opacity: 0.95
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
       })
     );
     neuralGroup.add(pulsePoints);
@@ -254,7 +262,13 @@ export default function Scene3D() {
       targetMouseY: 0,
       scrollProgress: 0,
       targetScrollProgress: 0,
-      synapseBurst: 0
+      synapseBurst: 0,
+      cardActive: false,
+      cardX: 0,
+      cardY: 0,
+      smoothCardX: 0,
+      smoothCardY: 0,
+      cardInfluence: 0
     };
 
     const onSectionEnter = () => {
@@ -262,7 +276,21 @@ export default function Scene3D() {
         state.synapseBurst = 1.0;
       }
     };
+
+    const onCardHover = (event) => {
+      const { active, nx, ny } = event.detail || {};
+      state.cardActive = Boolean(active);
+      if (active) {
+        state.cardX = nx * 5.2;
+        state.cardY = ny * 3.0;
+        if (!prefersReducedMotion) {
+          state.synapseBurst = Math.max(state.synapseBurst, 0.55);
+        }
+      }
+    };
+
     window.addEventListener("raev:section-enter", onSectionEnter);
+    window.addEventListener("raev:card-hover", onCardHover);
 
     const updateScrollTarget = () => {
       const maxScroll = Math.max(
@@ -308,11 +336,27 @@ export default function Scene3D() {
 
       for (let i = 0; i < nodeCount; i++) {
         const m = nodeMeta[i];
-        const amp = prefersReducedMotion ? 0 : 0.22;
-        arr[i * 3] = m.baseX + Math.sin(time * m.speed + m.phase) * amp;
-        arr[i * 3 + 1] = m.baseY + Math.cos(time * m.speed + m.phase) * amp;
-        arr[i * 3 + 2] =
+        const amp = prefersReducedMotion ? 0 : 0.18;
+        let nx = m.baseX + Math.sin(time * m.speed + m.phase) * amp;
+        let ny = m.baseY + Math.cos(time * m.speed + m.phase) * amp;
+        const nz =
           m.baseZ + Math.sin(time * 0.5 * m.speed + m.phase) * amp;
+
+        // Atracción sináptica sutil hacia la tarjeta activa
+        if (state.cardInfluence > 0.01) {
+          const dx = state.smoothCardX - nx;
+          const dy = state.smoothCardY - ny;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < 18) {
+            const pull = (1 - distSq / 18) * 0.24 * state.cardInfluence;
+            nx += dx * pull;
+            ny += dy * pull;
+          }
+        }
+
+        arr[i * 3] = nx;
+        arr[i * 3 + 1] = ny;
+        arr[i * 3 + 2] = nz;
       }
       posAttr.needsUpdate = true;
 
@@ -390,12 +434,18 @@ export default function Scene3D() {
       const s = state.scrollProgress;
       const desktop = isDesktop();
 
-      // Decaimiento suave del pulso sináptico al cambiar de sección
-      state.synapseBurst *= 0.92;
+      // Decaimiento suave del pulso sináptico e interacción con tarjetas
+      state.synapseBurst *= 0.93;
+      state.smoothCardX += (state.cardX - state.smoothCardX) * 0.08;
+      state.smoothCardY += (state.cardY - state.smoothCardY) * 0.08;
+      state.cardInfluence +=
+        ((state.cardActive ? 1 : 0) - state.cardInfluence) * 0.08;
+
       const burst = state.synapseBurst;
-      synapseLines.material.opacity = 0.24 + burst * 0.42;
-      corePointLight.intensity = 3.2 + burst * 2.8;
-      innerMat.emissiveIntensity = 0.62 + burst * 0.55;
+      synapseLines.material.opacity =
+        0.14 + burst * 0.24 + state.cardInfluence * 0.08;
+      corePointLight.intensity = 3.0 + burst * 2.2;
+      innerMat.emissiveIntensity = 0.58 + burst * 0.45;
 
       // Inmersión de cámara a través de la red neuronal al hacer scroll
       const targetCamX = state.mouseX * 0.65 + Math.sin(s * Math.PI * 2) * 0.55;
@@ -476,6 +526,7 @@ export default function Scene3D() {
       window.removeEventListener("scroll", updateScrollTarget);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("raev:section-enter", onSectionEnter);
+      window.removeEventListener("raev:card-hover", onCardHover);
       document.removeEventListener("visibilitychange", onVisibilityChange);
 
       scene.traverse((obj) => {

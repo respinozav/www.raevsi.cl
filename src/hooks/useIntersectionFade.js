@@ -1,5 +1,8 @@
 import { useEffect } from "react";
 
+const CARD_SELECTOR =
+  ".service-card, .client-card, .stat-card, .timeline-step, .about-card, .faq-item";
+
 export function useIntersectionFade() {
   useEffect(() => {
     const animatedElements = document.querySelectorAll(".fade-up");
@@ -36,9 +39,49 @@ export function useIntersectionFade() {
 
     sections.forEach((sec) => sectionObserver.observe(sec));
 
+    // Interacción elegante de las tarjetas con la red neuronal 3D
+    const onPointerMove = (event) => {
+      const card = event.target.closest(CARD_SELECTOR);
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+    };
+
+    const onPointerOver = (event) => {
+      const card = event.target.closest(CARD_SELECTOR);
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const nx = ((rect.left + rect.width / 2) / window.innerWidth) * 2 - 1;
+      const ny = -((rect.top + rect.height / 2) / window.innerHeight) * 2 + 1;
+      window.dispatchEvent(
+        new CustomEvent("raev:card-hover", { detail: { active: true, nx, ny } })
+      );
+    };
+
+    const onPointerOut = (event) => {
+      const card = event.target.closest(CARD_SELECTOR);
+      if (!card) return;
+      if (event.relatedTarget && card.contains(event.relatedTarget)) return;
+      window.dispatchEvent(
+        new CustomEvent("raev:card-hover", {
+          detail: { active: false, nx: 0, ny: 0 }
+        })
+      );
+    };
+
+    document.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("pointerover", onPointerOver, { passive: true });
+    document.addEventListener("pointerout", onPointerOut, { passive: true });
+
     return () => {
       fadeObserver.disconnect();
       sectionObserver.disconnect();
+      document.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("pointerover", onPointerOver);
+      document.removeEventListener("pointerout", onPointerOut);
     };
   }, []);
 }
