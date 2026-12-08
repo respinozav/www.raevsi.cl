@@ -89,11 +89,11 @@ img {
   pointer-events: none;
   z-index: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 52px 52px;
-  mask-image: radial-gradient(ellipse at 50% 35%, rgba(0, 0, 0, 0.9) 25%, transparent 82%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, rgba(0, 0, 0, 0.9) 25%, transparent 82%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.013) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.013) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 35%, rgba(0, 0, 0, 0.65) 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, rgba(0, 0, 0, 0.65) 18%, transparent 78%);
 }
 
 .bg-ambient {
@@ -182,9 +182,9 @@ main,
 }
 
 .section-alt {
-  background: linear-gradient(180deg, rgba(13, 19, 38, 0.14) 0%, rgba(5, 8, 17, 0.06) 100%);
-  border-top: 1px solid rgba(0, 240, 255, 0.08);
-  border-bottom: 1px solid rgba(99, 102, 241, 0.08);
+  background: linear-gradient(180deg, rgba(13, 19, 38, 0.07) 0%, rgba(5, 8, 17, 0.02) 100%);
+  border-top: 1px solid rgba(0, 240, 255, 0.05);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.05);
 }
 
 .section-heading {
@@ -1252,74 +1252,74 @@ h3 {
 /* ================= ANIMACIONES 3D DE EMERGENCIA NEURONAL ================= */
 .fade-up {
   opacity: 0;
-  filter: blur(12px);
-  transform: perspective(750px) translate3d(0, 20px, -320px) scale(0.68) rotateX(10deg);
+  filter: blur(14px);
+  transform: perspective(700px) translate3d(0, 14px, -520px) scale(0.54) rotateX(12deg);
   transform-origin: center center;
   transition:
-    opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.9s ease;
+    opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.2s ease;
   will-change: transform, opacity;
 }
 
 .fade-up.visible {
   opacity: 1;
   filter: blur(0);
-  transform: perspective(750px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+  transform: perspective(700px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
 }
 
-/* El texto de cada sección emerge desde el fondo profundo de la red neuronal */
+/* El texto de cada sección emerge lentamente desde la red neuronal y llena el contexto 3D */
 .section:not(#inicio) .section-heading .eyebrow,
 .section:not(#inicio) .section-heading h2,
 .section:not(#inicio) .section-heading p:not(.eyebrow) {
   opacity: 0;
-  filter: blur(12px);
-  transform: perspective(750px) translate3d(0, 14px, -280px) scale(0.7);
+  filter: blur(14px);
+  transform: perspective(700px) translate3d(0, 10px, -480px) scale(0.56);
   transform-origin: center center;
   transition:
-    opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.9s ease,
-    letter-spacing 1s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.15s ease,
+    letter-spacing 1.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .section:not(#inicio) .section-heading h2 {
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
 .section:not(#inicio).in-view .section-heading .eyebrow {
   opacity: 1;
   filter: blur(0);
-  transform: perspective(750px) translate3d(0, 0, 0) scale(1);
-  transition-delay: 0.04s;
+  transform: perspective(700px) translate3d(0, 0, 0) scale(1);
+  transition-delay: 0.06s;
 }
 
 .section:not(#inicio).in-view .section-heading h2 {
   opacity: 1;
   filter: blur(0);
   letter-spacing: -0.02em;
-  transform: perspective(750px) translate3d(0, 0, 0) scale(1);
-  transition-delay: 0.14s;
+  transform: perspective(700px) translate3d(0, 0, 0) scale(1);
+  transition-delay: 0.18s;
 }
 
 .section:not(#inicio).in-view .section-heading p:not(.eyebrow) {
   opacity: 1;
   filter: blur(0);
-  transform: perspective(750px) translate3d(0, 0, 0) scale(1);
-  transition-delay: 0.24s;
+  transform: perspective(700px) translate3d(0, 0, 0) scale(1);
+  transition-delay: 0.32s;
 }
 
 @media (max-width: 640px) {
   .fade-up {
-    filter: blur(6px);
-    transform: perspective(650px) translate3d(0, 14px, -160px) scale(0.8);
+    filter: blur(8px);
+    transform: perspective(600px) translate3d(0, 12px, -240px) scale(0.72);
   }
 
   .section:not(#inicio) .section-heading .eyebrow,
   .section:not(#inicio) .section-heading h2,
   .section:not(#inicio) .section-heading p:not(.eyebrow) {
-    filter: blur(6px);
-    transform: perspective(650px) translate3d(0, 12px, -140px) scale(0.82);
+    filter: blur(8px);
+    transform: perspective(600px) translate3d(0, 10px, -220px) scale(0.74);
   }
 }
 

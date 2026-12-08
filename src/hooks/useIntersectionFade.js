@@ -9,13 +9,13 @@ function replayNeuralEmergence(section) {
   section.classList.remove("in-view");
   targets.forEach((el) => el.classList.remove("visible"));
 
-  // Fuerza reflow para reiniciar la transición de emergencia neuronal
+  // Fuerza reflow para que la sección espere en el fondo 3D y emerja suavemente al llegar
   void section.offsetWidth;
 
-  window.requestAnimationFrame(() => {
+  window.setTimeout(() => {
     section.classList.add("in-view");
     targets.forEach((el) => el.classList.add("visible"));
-  });
+  }, 140);
 }
 
 export function useIntersectionFade() {
@@ -54,20 +54,18 @@ export function useIntersectionFade() {
 
     sections.forEach((sec) => sectionObserver.observe(sec));
 
-    // Al pinchar cualquier enlace del menú, reactiva la emergencia neuronal de esa sección
+    // Al pinchar cualquier enlace del menú, resetea inmediatamente la sección al fondo 3D y la hace emerger
     const onNavigateSection = (event) => {
       const id = event.detail?.id;
       if (!id) return;
       const targetSection = document.getElementById(id);
       if (!targetSection) return;
-      window.setTimeout(() => {
-        replayNeuralEmergence(targetSection);
-        window.dispatchEvent(
-          new CustomEvent("raev:section-enter", {
-            detail: { id, fromMenu: true }
-          })
-        );
-      }, 220);
+      replayNeuralEmergence(targetSection);
+      window.dispatchEvent(
+        new CustomEvent("raev:section-enter", {
+          detail: { id, fromMenu: true }
+        })
+      );
     };
 
     // Interacción elegante de las tarjetas con la red neuronal 3D
