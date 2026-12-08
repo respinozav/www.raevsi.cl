@@ -1253,7 +1253,7 @@ h3 {
 .fade-up {
   opacity: 0;
   filter: blur(14px);
-  transform: perspective(700px) translate3d(0, 14px, -520px) scale(0.54) rotateX(12deg);
+  transform: perspective(750px) translate3d(var(--nx, 0px), var(--ny, 20px), var(--nz, -500px)) scale(0.54) rotateX(var(--rx, 10deg)) rotateY(var(--ry, 0deg));
   transform-origin: center center;
   transition:
     opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
@@ -1265,16 +1265,73 @@ h3 {
 .fade-up.visible {
   opacity: 1;
   filter: blur(0);
-  transform: perspective(700px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+  transform: perspective(750px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
 }
 
-/* El texto de cada sección emerge lentamente desde la red neuronal y llena el contexto 3D */
+/* Trayectorias 3D distintas por sección (desde distintos lados de la red neuronal) */
+#sobre-mi {
+  --nx: -110px;
+  --ny: 16px;
+  --nz: -500px;
+  --rx: 6deg;
+  --ry: 10deg;
+}
+
+#servicios {
+  --nx: 110px;
+  --ny: 16px;
+  --nz: -500px;
+  --rx: 6deg;
+  --ry: -10deg;
+}
+
+#tecnologias {
+  --nx: 0px;
+  --ny: -70px;
+  --nz: -520px;
+  --rx: -10deg;
+  --ry: 0deg;
+}
+
+#proyectos {
+  --nx: -95px;
+  --ny: 60px;
+  --nz: -520px;
+  --rx: 8deg;
+  --ry: 8deg;
+}
+
+#por-que-raev {
+  --nx: 95px;
+  --ny: 60px;
+  --nz: -520px;
+  --rx: 8deg;
+  --ry: -8deg;
+}
+
+#proceso {
+  --nx: -125px;
+  --ny: 0px;
+  --nz: -540px;
+  --rx: 0deg;
+  --ry: 12deg;
+}
+
+#faq {
+  --nx: 0px;
+  --ny: 75px;
+  --nz: -520px;
+  --rx: 10deg;
+  --ry: 0deg;
+}
+
+/* El texto de cada sección emerge lentamente desde su lado de la red neuronal */
 .section:not(#inicio) .section-heading .eyebrow,
 .section:not(#inicio) .section-heading h2,
 .section:not(#inicio) .section-heading p:not(.eyebrow) {
   opacity: 0;
   filter: blur(14px);
-  transform: perspective(700px) translate3d(0, 10px, -480px) scale(0.56);
+  transform: perspective(750px) translate3d(var(--nx, 0px), var(--ny, 14px), var(--nz, -480px)) scale(0.56) rotateX(var(--rx, 8deg)) rotateY(var(--ry, 0deg));
   transform-origin: center center;
   transition:
     opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1),
@@ -1290,7 +1347,7 @@ h3 {
 .section:not(#inicio).in-view .section-heading .eyebrow {
   opacity: 1;
   filter: blur(0);
-  transform: perspective(700px) translate3d(0, 0, 0) scale(1);
+  transform: perspective(750px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
   transition-delay: 0.06s;
 }
 
@@ -1298,28 +1355,49 @@ h3 {
   opacity: 1;
   filter: blur(0);
   letter-spacing: -0.02em;
-  transform: perspective(700px) translate3d(0, 0, 0) scale(1);
+  transform: perspective(750px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
   transition-delay: 0.18s;
 }
 
 .section:not(#inicio).in-view .section-heading p:not(.eyebrow) {
   opacity: 1;
   filter: blur(0);
-  transform: perspective(700px) translate3d(0, 0, 0) scale(1);
+  transform: perspective(750px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
   transition-delay: 0.32s;
 }
 
 @media (max-width: 640px) {
+  #sobre-mi,
+  #proyectos,
+  #proceso {
+    --nx: -42px;
+    --nz: -220px;
+    --ry: 6deg;
+  }
+
+  #servicios,
+  #por-que-raev {
+    --nx: 42px;
+    --nz: -220px;
+    --ry: -6deg;
+  }
+
+  #tecnologias,
+  #faq {
+    --nx: 0px;
+    --nz: -220px;
+  }
+
   .fade-up {
     filter: blur(8px);
-    transform: perspective(600px) translate3d(0, 12px, -240px) scale(0.72);
+    transform: perspective(600px) translate3d(var(--nx, 0px), 14px, var(--nz, -220px)) scale(0.72);
   }
 
   .section:not(#inicio) .section-heading .eyebrow,
   .section:not(#inicio) .section-heading h2,
   .section:not(#inicio) .section-heading p:not(.eyebrow) {
     filter: blur(8px);
-    transform: perspective(600px) translate3d(0, 10px, -220px) scale(0.74);
+    transform: perspective(600px) translate3d(var(--nx, 0px), 10px, var(--nz, -200px)) scale(0.74);
   }
 }
 

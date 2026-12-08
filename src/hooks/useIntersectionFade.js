@@ -24,14 +24,17 @@ export function useIntersectionFade() {
     const sections = document.querySelectorAll("main section[id]");
 
     const fadeObserver = new IntersectionObserver(
-      (entries, obs) => {
+      (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("visible");
-          obs.unobserve(entry.target);
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            el.classList.add("visible");
+          } else if (!el.closest("#inicio")) {
+            el.classList.remove("visible");
+          }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.08 }
     );
 
     animatedElements.forEach((el) => fadeObserver.observe(el));
@@ -39,17 +42,18 @@ export function useIntersectionFade() {
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
           const el = entry.target;
-          if (!el.classList.contains("in-view")) {
+          if (entry.isIntersecting) {
             el.classList.add("in-view");
+            window.dispatchEvent(
+              new CustomEvent("raev:section-enter", { detail: { id: el.id } })
+            );
+          } else if (el.id !== "inicio") {
+            el.classList.remove("in-view");
           }
-          window.dispatchEvent(
-            new CustomEvent("raev:section-enter", { detail: { id: el.id } })
-          );
         });
       },
-      { threshold: 0.22 }
+      { threshold: 0.12 }
     );
 
     sections.forEach((sec) => sectionObserver.observe(sec));
