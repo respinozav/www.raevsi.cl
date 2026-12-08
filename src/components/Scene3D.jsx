@@ -253,8 +253,16 @@ export default function Scene3D() {
       targetMouseX: 0,
       targetMouseY: 0,
       scrollProgress: 0,
-      targetScrollProgress: 0
+      targetScrollProgress: 0,
+      synapseBurst: 0
     };
+
+    const onSectionEnter = () => {
+      if (!prefersReducedMotion) {
+        state.synapseBurst = 1.0;
+      }
+    };
+    window.addEventListener("raev:section-enter", onSectionEnter);
 
     const updateScrollTarget = () => {
       const maxScroll = Math.max(
@@ -382,6 +390,13 @@ export default function Scene3D() {
       const s = state.scrollProgress;
       const desktop = isDesktop();
 
+      // Decaimiento suave del pulso sináptico al cambiar de sección
+      state.synapseBurst *= 0.92;
+      const burst = state.synapseBurst;
+      synapseLines.material.opacity = 0.24 + burst * 0.42;
+      corePointLight.intensity = 3.2 + burst * 2.8;
+      innerMat.emissiveIntensity = 0.62 + burst * 0.55;
+
       // Inmersión de cámara a través de la red neuronal al hacer scroll
       const targetCamX = state.mouseX * 0.65 + Math.sin(s * Math.PI * 2) * 0.55;
       const targetCamY = state.mouseY * 0.45 - s * 0.4;
@@ -460,6 +475,7 @@ export default function Scene3D() {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", updateScrollTarget);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("raev:section-enter", onSectionEnter);
       document.removeEventListener("visibilitychange", onVisibilityChange);
 
       scene.traverse((obj) => {
