@@ -3,55 +3,30 @@ import { useEffect } from "react";
 const CARD_SELECTOR =
   ".service-card, .client-card, .stat-card, .timeline-step, .about-card, .faq-item";
 
-function replayNeuralEmergence(section) {
+function replaySection(section) {
   if (!section) return;
-  const targets = section.querySelectorAll(".fade-up");
   section.classList.remove("in-view");
-  targets.forEach((el) => el.classList.remove("visible"));
-
   void section.offsetWidth;
-
   window.requestAnimationFrame(() => {
     section.classList.add("in-view");
-    targets.forEach((el) => el.classList.add("visible"));
   });
 }
 
 export function useIntersectionFade() {
   useEffect(() => {
-    const animatedElements = document.querySelectorAll(".fade-up");
     const sections = document.querySelectorAll("main section[id]");
     let navigatingId = null;
     let navTimeout = null;
 
-    // Observa entrada y salida con margen amplio para evitar parpadeos en el borde del viewport
-    const fadeObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const el = entry.target;
-          const sec = el.closest("section[id]");
-          if (sec && sec.id === navigatingId) return;
-
-          if (entry.isIntersecting) {
-            el.classList.add("visible");
-          } else if (
-            !el.closest("#inicio") &&
-            entry.boundingClientRect.top > window.innerHeight
-          ) {
-            // Solo resetea cuando queda debajo del viewport (evita pestañeos al cargar/scrollear)
-            el.classList.remove("visible");
-          }
-        });
-      },
-      { threshold: 0.05, rootMargin: "40px 0px 40px 0px" }
-    );
-
-    animatedElements.forEach((el) => fadeObserver.observe(el));
-
+    // Solo observamos <section> (sin transform) para evitar cualquier pestañeo al animar los hijos
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const el = entry.target;
+          if (el.id === "inicio") {
+            el.classList.add("in-view");
+            return;
+          }
           if (el.id === navigatingId) return;
 
           if (entry.isIntersecting) {
@@ -61,20 +36,17 @@ export function useIntersectionFade() {
                 new CustomEvent("raev:section-enter", { detail: { id: el.id } })
               );
             }
-          } else if (
-            el.id !== "inicio" &&
-            entry.boundingClientRect.top > window.innerHeight
-          ) {
+          } else {
+            // Al salir completamente (arriba o abajo), se resetea para animar al subir y bajar
             el.classList.remove("in-view");
           }
         });
       },
-      { threshold: 0.08, rootMargin: "40px 0px 40px 0px" }
+      { threshold: 0.03 }
     );
 
     sections.forEach((sec) => sectionObserver.observe(sec));
 
-    // Al pinchar cualquier enlace del menú, evita colisión con los observers y ejecuta una sola emergencia limpia
     const onNavigateSection = (event) => {
       const id = event.detail?.id;
       if (!id) return;
@@ -87,7 +59,7 @@ export function useIntersectionFade() {
         navigatingId = null;
       }, 1100);
 
-      replayNeuralEmergence(targetSection);
+      replaySection(targetSection);
       window.dispatchEvent(
         new CustomEvent("raev:section-enter", {
           detail: { id, fromMenu: true }
@@ -131,7 +103,6 @@ export function useIntersectionFade() {
     document.addEventListener("pointerout", onPointerOut, { passive: true });
 
     return () => {
-      fadeObserver.disconnect();
       sectionObserver.disconnect();
       if (navTimeout) window.clearTimeout(navTimeout);
       window.removeEventListener("raev:navigate-section", onNavigateSection);
