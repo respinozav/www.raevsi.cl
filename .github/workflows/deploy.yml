@@ -37,6 +37,25 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H "${{ vars.AWS_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Sync dist to AWS server
+      - name: Upload dist to AWS staging
         run: |
-          rsync -avz --delete dist/ "${{ vars.AWS_USERNAME }}@${{ vars.AWS_HOST }}:/var/www/www.raevsi.cl/"
+          ssh "${{ vars.AWS_USERNAME }}@${{ vars.AWS_HOST }}" "rm -rf /tmp/raevsi-dist && mkdir -p /tmp/raevsi-dist"
+          scp -r dist/. "${{ vars.AWS_USERNAME }}@${{ vars.AWS_HOST }}:/tmp/raevsi-dist/"
+
+      - name: Deploy build to web root
+        run: |
+          ssh "${{ vars.AWS_USERNAME }}@${{ vars.AWS_HOST }}" '
+            set -e
+            TARGET="/var/www/www.raevsi.cl"
+            if sudo -n true 2>/dev/null; then
+              sudo mkdir -p "$TARGET"
+              sudo find "$TARGET" -mindepth 1 -maxdepth 1 ! -name ".git" -exec rm -rf {} +
+              sudo cp -rf /tmp/raevsi-dist/. "$TARGET/"
+              sudo chown -R www-data:www-data "$TARGET" 2>/dev/null || true
+            else
+              mkdir -p "$TARGET"
+              find "$TARGET" -mindepth 1 -maxdepth 1 ! -name ".git" -exec rm -rf {} +
+              cp -rf /tmp/raevsi-dist/. "$TARGET/"
+            fi
+            rm -rf /tmp/raevsi-dist
+          '
