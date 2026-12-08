@@ -9,32 +9,41 @@ function replayNeuralEmergence(section) {
   section.classList.remove("in-view");
   targets.forEach((el) => el.classList.remove("visible"));
 
-  // Fuerza reflow para que la sección espere en el fondo 3D y emerja suavemente al llegar
   void section.offsetWidth;
 
-  window.setTimeout(() => {
+  window.requestAnimationFrame(() => {
     section.classList.add("in-view");
     targets.forEach((el) => el.classList.add("visible"));
-  }, 140);
+  });
 }
 
 export function useIntersectionFade() {
   useEffect(() => {
     const animatedElements = document.querySelectorAll(".fade-up");
     const sections = document.querySelectorAll("main section[id]");
+    let navigatingId = null;
+    let navTimeout = null;
 
+    // Observa entrada y salida con margen amplio para evitar parpadeos en el borde del viewport
     const fadeObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const el = entry.target;
+          const sec = el.closest("section[id]");
+          if (sec && sec.id === navigatingId) return;
+
           if (entry.isIntersecting) {
             el.classList.add("visible");
-          } else if (!el.closest("#inicio")) {
+          } else if (
+            !el.closest("#inicio") &&
+            entry.boundingClientRect.top > window.innerHeight
+          ) {
+            // Solo resetea cuando queda debajo del viewport (evita pestañeos al cargar/scrollear)
             el.classList.remove("visible");
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.05, rootMargin: "40px 0px 40px 0px" }
     );
 
     animatedElements.forEach((el) => fadeObserver.observe(el));
@@ -43,27 +52,41 @@ export function useIntersectionFade() {
       (entries) => {
         entries.forEach((entry) => {
           const el = entry.target;
+          if (el.id === navigatingId) return;
+
           if (entry.isIntersecting) {
-            el.classList.add("in-view");
-            window.dispatchEvent(
-              new CustomEvent("raev:section-enter", { detail: { id: el.id } })
-            );
-          } else if (el.id !== "inicio") {
+            if (!el.classList.contains("in-view")) {
+              el.classList.add("in-view");
+              window.dispatchEvent(
+                new CustomEvent("raev:section-enter", { detail: { id: el.id } })
+              );
+            }
+          } else if (
+            el.id !== "inicio" &&
+            entry.boundingClientRect.top > window.innerHeight
+          ) {
             el.classList.remove("in-view");
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.08, rootMargin: "40px 0px 40px 0px" }
     );
 
     sections.forEach((sec) => sectionObserver.observe(sec));
 
-    // Al pinchar cualquier enlace del menú, resetea inmediatamente la sección al fondo 3D y la hace emerger
+    // Al pinchar cualquier enlace del menú, evita colisión con los observers y ejecuta una sola emergencia limpia
     const onNavigateSection = (event) => {
       const id = event.detail?.id;
       if (!id) return;
       const targetSection = document.getElementById(id);
       if (!targetSection) return;
+
+      navigatingId = id;
+      if (navTimeout) window.clearTimeout(navTimeout);
+      navTimeout = window.setTimeout(() => {
+        navigatingId = null;
+      }, 1100);
+
       replayNeuralEmergence(targetSection);
       window.dispatchEvent(
         new CustomEvent("raev:section-enter", {
@@ -72,15 +95,12 @@ export function useIntersectionFade() {
       );
     };
 
-    // Interacción elegante de las tarjetas con la red neuronal 3D
     const onPointerMove = (event) => {
       const card = event.target.closest(CARD_SELECTOR);
       if (!card) return;
       const rect = card.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      card.style.setProperty("--mx", `${x}px`);
-      card.style.setProperty("--my", `${y}px`);
+      card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${event.clientY - rect.top}px`);
     };
 
     const onPointerOver = (event) => {
@@ -113,6 +133,7 @@ export function useIntersectionFade() {
     return () => {
       fadeObserver.disconnect();
       sectionObserver.disconnect();
+      if (navTimeout) window.clearTimeout(navTimeout);
       window.removeEventListener("raev:navigate-section", onNavigateSection);
       document.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerover", onPointerOver);

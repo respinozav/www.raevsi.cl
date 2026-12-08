@@ -1252,19 +1252,17 @@ h3 {
 /* ================= ANIMACIONES 3D DE EMERGENCIA NEURONAL ================= */
 .fade-up {
   opacity: 0;
-  filter: blur(14px);
   transform: perspective(750px) translate3d(var(--nx, 0px), var(--ny, 20px), var(--nz, -500px)) scale(0.54) rotateX(var(--rx, 10deg)) rotateY(var(--ry, 0deg));
   transform-origin: center center;
+  backface-visibility: hidden;
   transition:
-    opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.2s ease;
+    opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.35s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
 }
 
 .fade-up.visible {
   opacity: 1;
-  filter: blur(0);
   transform: perspective(750px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
 }
 
@@ -1389,15 +1387,13 @@ h3 {
   }
 
   .fade-up {
-    filter: blur(8px);
     transform: perspective(600px) translate3d(var(--nx, 0px), 14px, var(--nz, -220px)) scale(0.72);
   }
 
   .section:not(#inicio) .section-heading .eyebrow,
   .section:not(#inicio) .section-heading h2,
   .section:not(#inicio) .section-heading p:not(.eyebrow) {
-    filter: blur(8px);
-    transform: perspective(600px) translate3d(var(--nx, 0px), 10px, var(--nz, -200px)) scale(0.74);
+    transform: perspective(600px) translate3d(var(--nx, 0px), 10px, -200px) scale(0.74);
   }
 }
 
