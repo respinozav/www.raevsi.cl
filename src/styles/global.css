@@ -1252,8 +1252,8 @@ h3 {
 /* ================= ANIMACIONES 3D DE EMERGENCIA NEURONAL ================= */
 .fade-up {
   opacity: 0;
-  filter: blur(5px);
-  transform: perspective(1100px) translate3d(0, 38px, -85px) scale(0.93) rotateX(6deg);
+  filter: blur(6px);
+  transform: perspective(1100px) translate3d(0, 34px, -95px) scale(0.92) rotateX(5deg);
   transform-origin: center top;
   transition:
     opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1266,6 +1266,72 @@ h3 {
   opacity: 1;
   filter: blur(0);
   transform: perspective(1100px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+}
+
+/* El texto de cada sección emerge progresivamente desde la red neuronal */
+.section:not(#inicio) .section-heading .eyebrow,
+.section:not(#inicio) .section-heading h2,
+.section:not(#inicio) .section-heading p:not(.eyebrow) {
+  opacity: 0;
+  filter: blur(7px);
+  transform: perspective(900px) translate3d(0, 22px, -70px) scale(0.95);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s ease,
+    letter-spacing 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section:not(#inicio) .section-heading h2 {
+  letter-spacing: 0.03em;
+}
+
+.section:not(#inicio).in-view .section-heading .eyebrow {
+  opacity: 1;
+  filter: blur(0);
+  transform: perspective(900px) translate3d(0, 0, 0) scale(1);
+  transition-delay: 0.05s;
+}
+
+.section:not(#inicio).in-view .section-heading h2 {
+  opacity: 1;
+  filter: blur(0);
+  letter-spacing: -0.02em;
+  transform: perspective(900px) translate3d(0, 0, 0) scale(1);
+  transition-delay: 0.14s;
+}
+
+.section:not(#inicio).in-view .section-heading p:not(.eyebrow) {
+  opacity: 1;
+  filter: blur(0);
+  transform: perspective(900px) translate3d(0, 0, 0) scale(1);
+  transition-delay: 0.22s;
+}
+
+@media (max-width: 640px) {
+  .fade-up {
+    filter: blur(4px);
+    transform: perspective(900px) translate3d(0, 22px, -45px) scale(0.95);
+  }
+
+  .section:not(#inicio) .section-heading .eyebrow,
+  .section:not(#inicio) .section-heading h2,
+  .section:not(#inicio) .section-heading p:not(.eyebrow) {
+    filter: blur(4px);
+    transform: perspective(800px) translate3d(0, 16px, -35px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .section:not(#inicio) .section-heading .eyebrow,
+  .section:not(#inicio) .section-heading h2,
+  .section:not(#inicio) .section-heading p:not(.eyebrow) {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Cascada neuronal al aparecer tarjetas */

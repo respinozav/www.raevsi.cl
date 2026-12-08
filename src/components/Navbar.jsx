@@ -4,6 +4,13 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
+  const handleNavClick = (sectionId) => {
+    closeMenu();
+    window.dispatchEvent(
+      new CustomEvent("raev:navigate-section", { detail: { id: sectionId } })
+    );
+  };
+
   return (
     <header className="header" id="top">
       <div className="container nav-wrap">
@@ -42,22 +49,22 @@ export default function Navbar() {
           id="navMenu"
           aria-label="Navegación principal"
         >
-          <a href="#sobre-mi" onClick={closeMenu}>
+          <a href="#sobre-mi" onClick={() => handleNavClick("sobre-mi")}>
             Sobre mí
           </a>
-          <a href="#servicios" onClick={closeMenu}>
+          <a href="#servicios" onClick={() => handleNavClick("servicios")}>
             Servicios
           </a>
-          <a href="#tecnologias" onClick={closeMenu}>
+          <a href="#tecnologias" onClick={() => handleNavClick("tecnologias")}>
             Tecnologías
           </a>
-          <a href="#proyectos" onClick={closeMenu}>
+          <a href="#proyectos" onClick={() => handleNavClick("proyectos")}>
             Proyectos
           </a>
-          <a href="#proceso" onClick={closeMenu}>
+          <a href="#proceso" onClick={() => handleNavClick("proceso")}>
             Proceso
           </a>
-          <a href="#faq" onClick={closeMenu}>
+          <a href="#faq" onClick={() => handleNavClick("faq")}>
             Preguntas
           </a>
           <a
