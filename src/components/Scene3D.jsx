@@ -63,13 +63,13 @@ export default function Scene3D() {
     const coreGroup = new THREE.Group();
     scene.add(coreGroup);
 
-    // Icosaedro exterior wireframe luminoso
+    // Icosaedro exterior wireframe luminoso (ultra sutil y transparente)
     const outerGeo = new THREE.IcosahedronGeometry(2.35, 1);
     const outerMat = new THREE.MeshBasicMaterial({
       color: 0x00f0ff,
       wireframe: true,
       transparent: true,
-      opacity: 0.34
+      opacity: 0.13
     });
     coreGroup.add(new THREE.Mesh(outerGeo, outerMat));
 
@@ -79,24 +79,26 @@ export default function Scene3D() {
         outerGeo,
         new THREE.PointsMaterial({
           color: 0xa5f3fc,
-          size: 0.055,
+          size: 0.045,
           transparent: true,
-          opacity: 0.85,
+          opacity: 0.38,
           blending: THREE.AdditiveBlending,
           depthWrite: false
         })
       )
     );
 
-    // Núcleo interno sólido facetado
+    // Núcleo interno facetado translúcido
     const innerGeo = new THREE.OctahedronGeometry(1.28, 0);
     const innerMat = new THREE.MeshStandardMaterial({
       color: 0x1d4ed8,
       emissive: 0x0ea5e9,
-      emissiveIntensity: 0.62,
-      metalness: 0.82,
-      roughness: 0.16,
-      flatShading: true
+      emissiveIntensity: 0.3,
+      metalness: 0.75,
+      roughness: 0.2,
+      flatShading: true,
+      transparent: true,
+      opacity: 0.34
     });
     const innerCore = new THREE.Mesh(innerGeo, innerMat);
     coreGroup.add(innerCore);
@@ -107,29 +109,29 @@ export default function Scene3D() {
         new THREE.LineBasicMaterial({
           color: 0x38bdf8,
           transparent: true,
-          opacity: 0.78
+          opacity: 0.32
         })
       )
     );
 
-    // 3 Anillos orbitales holográficos
+    // 3 Anillos orbitales holográficos sutiles
     const ring1 = new THREE.Mesh(
-      new THREE.TorusGeometry(2.95, 0.016, 12, 110),
+      new THREE.TorusGeometry(2.95, 0.014, 12, 110),
       new THREE.MeshBasicMaterial({
         color: 0x00f0ff,
         transparent: true,
-        opacity: 0.42
+        opacity: 0.16
       })
     );
     ring1.rotation.set(Math.PI / 2.5, Math.PI / 7, 0);
     coreGroup.add(ring1);
 
     const ring2 = new THREE.Mesh(
-      new THREE.TorusGeometry(3.45, 0.014, 12, 110),
+      new THREE.TorusGeometry(3.45, 0.012, 12, 110),
       new THREE.MeshBasicMaterial({
         color: 0x6366f1,
         transparent: true,
-        opacity: 0.38
+        opacity: 0.14
       })
     );
     ring2.rotation.set(-Math.PI / 3.1, Math.PI / 4, Math.PI / 6);
@@ -140,7 +142,7 @@ export default function Scene3D() {
       new THREE.MeshBasicMaterial({
         color: 0x38bdf8,
         transparent: true,
-        opacity: 0.24
+        opacity: 0.1
       })
     );
     ring3.rotation.set(Math.PI / 5, -Math.PI / 3, 0);
@@ -444,8 +446,8 @@ export default function Scene3D() {
       const burst = state.synapseBurst;
       synapseLines.material.opacity =
         0.14 + burst * 0.24 + state.cardInfluence * 0.08;
-      corePointLight.intensity = 3.0 + burst * 2.2;
-      innerMat.emissiveIntensity = 0.58 + burst * 0.45;
+      corePointLight.intensity = 2.4 + burst * 1.6;
+      innerMat.emissiveIntensity = 0.3 + burst * 0.3;
 
       // Inmersión de cámara a través de la red neuronal al hacer scroll y en pulsos de sección
       const targetCamX = state.mouseX * 0.7 + Math.sin(s * Math.PI * 2) * 0.6;
