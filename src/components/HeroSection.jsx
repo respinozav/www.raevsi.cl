@@ -9,8 +9,8 @@ export default function HeroSection() {
             Ingeniería de Software, IA y Productos Digitales
           </p>
           <h1>
-            Desarrollo de Software, Inteligencia Artificial y Soluciones SaaS a
-            Medida
+            Desarrollo de Software, Inteligencia Artificial, Automatización de
+            Procesos y Soluciones SaaS a Medida
           </h1>
           <p className="hero-subtitle">
             Impulsa el crecimiento de tu empresa con tecnología de alto impacto:
