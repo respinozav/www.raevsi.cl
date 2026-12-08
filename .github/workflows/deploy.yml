@@ -1,4 +1,4 @@
-name: Deploy to AWS
+name: Deploy to AWS Production
 
 on:
   push:
@@ -7,18 +7,36 @@ on:
 
 jobs:
   deploy:
-    name: Deploy to AWS Ubuntu Server
+    name: Build React & Deploy to AWS
     runs-on: ubuntu-latest
+    environment: production
 
     steps:
-      - name: Conectar por SSH y ejecutar script de despliegue
-        uses: appleboy/ssh-action@v1.2.0
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          host: ${{ secrets.AWS_HOST }}
-          username: ${{ secrets.AWS_USER }}
-          key: ${{ secrets.AWS_SSH_KEY }}
-          script_stop: true
-          script: |
-            cd /var/www/www.raevsi.cl
-            chmod +x deploy/deploy.sh
-            ./deploy/deploy.sh
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Setup SSH agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.AWS_PRIVATE_KEY }}
+
+      - name: Add AWS host to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "${{ vars.AWS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Sync dist to AWS server
+        run: |
+          rsync -avz --delete dist/ "${{ vars.AWS_USERNAME }}@${{ vars.AWS_HOST }}:/var/www/www.raevsi.cl/"
