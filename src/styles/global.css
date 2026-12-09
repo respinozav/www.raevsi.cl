@@ -1315,7 +1315,7 @@ h3 {
 }
 
 /* Trayectorias 3D elegantes y variadas por sección (sin reflow de texto) */
-#sobre-mi {
+#quienes-somos {
   --nx: -150px;
   --ny: 14px;
   --nz: -260px;
@@ -1410,7 +1410,7 @@ h3 {
 }
 
 @media (max-width: 640px) {
-  #sobre-mi,
+  #quienes-somos,
   #tecnologias,
   #por-que-raev {
     --nx: -60px;

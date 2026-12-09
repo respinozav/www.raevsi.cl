@@ -1,9 +1,9 @@
 export default function AboutSection() {
   return (
-    <section className="section" id="sobre-mi">
+    <section className="section" id="quienes-somos">
       <div className="container two-col">
         <div className="section-heading fade-up">
-          <p className="eyebrow">Sobre mí &amp; Liderazgo</p>
+          <p className="eyebrow">Quiénes somos &amp; Liderazgo</p>
           <h2>Roderick Espinoza — CEO &amp; Fundador</h2>
           <p>
             Mi nombre es Roderick Espinoza, Ingeniero en Informática en Santiago

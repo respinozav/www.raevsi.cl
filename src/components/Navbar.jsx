@@ -49,8 +49,8 @@ export default function Navbar() {
           id="navMenu"
           aria-label="Navegación principal"
         >
-          <a href="#sobre-mi" onClick={() => handleNavClick("sobre-mi")}>
-            Sobre mí
+          <a href="#quienes-somos" onClick={() => handleNavClick("quienes-somos")}>
+            Quiénes somos
           </a>
           <a href="#servicios" onClick={() => handleNavClick("servicios")}>
             Servicios
