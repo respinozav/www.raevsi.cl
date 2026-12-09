@@ -6,7 +6,7 @@ export default function HeroSection() {
       <div className="container hero-grid">
         <div className="hero-content fade-up">
           <p className="eyebrow">
-            Ingeniería de Software, IA y Productos Digitales
+            Ingeniería de Software, IA, Automatización y Productos Digitales
           </p>
           <h1>
             Desarrollo de Software, Inteligencia Artificial, Automatización de
@@ -14,9 +14,9 @@ export default function HeroSection() {
           </h1>
           <p className="hero-subtitle">
             Impulsa el crecimiento de tu empresa con tecnología de alto impacto:
-            desarrollo de software a medida, soluciones avanzadas con
-            Inteligencia Artificial (IA), arquitectura de plataformas SaaS
-            escalables y aplicaciones web y móviles.
+            automatización de procesos empresariales, desarrollo de software a
+            medida, Inteligencia Artificial (IA), plataformas SaaS escalables y
+            aplicaciones web y móviles.
           </p>
           <div className="hero-actions">
             <a
