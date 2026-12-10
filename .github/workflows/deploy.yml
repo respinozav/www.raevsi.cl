@@ -46,52 +46,97 @@ jobs:
         run: |
           ssh "${{ vars.AWS_USERNAME }}@${{ vars.AWS_HOST }}" '
             set -e
-            echo "=== Nginx config ==="
-            sudo -n grep -rnE "server_name|root |proxy_pass" /etc/nginx/sites-enabled /etc/nginx/conf.d /etc/nginx/nginx.conf 2>/dev/null || grep -rnE "server_name|root |proxy_pass" /etc/nginx/sites-enabled /etc/nginx/conf.d /etc/nginx/nginx.conf 2>/dev/null || true
-
-            NGINX_ROOT=$( (sudo -n awk '\''
-              /server[[:space:]]*\{/ { in_srv=1; has_name=0; root_dir="" }
-              in_srv && /server_name/ && /raevsi\.cl/ { has_name=1 }
-              in_srv && /^[[:space:]]*root[[:space:]]+/ { r=$2; sub(/;.*/, "", r); root_dir=r }
-              in_srv && has_name && root_dir != "" { print root_dir; exit }
-              in_srv && /^[[:space:]]*\}/ { in_srv=0 }
-            '\'' /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf /etc/nginx/nginx.conf 2>/dev/null || awk '\''
-              /server[[:space:]]*\{/ { in_srv=1; has_name=0; root_dir="" }
-              in_srv && /server_name/ && /raevsi\.cl/ { has_name=1 }
-              in_srv && /^[[:space:]]*root[[:space:]]+/ { r=$2; sub(/;.*/, "", r); root_dir=r }
-              in_srv && has_name && root_dir != "" { print root_dir; exit }
-              in_srv && /^[[:space:]]*\}/ { in_srv=0 }
-            '\'' /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf /etc/nginx/nginx.conf 2>/dev/null) | head -n1 || true )
-
-            FOUND_FILES=$(sudo -n find /home /opt /srv /usr/share/nginx /var/www \( -name node_modules -o -name .git \) -prune -o -name "index.html" -type f -exec grep -l "index-B4Hc2EN5.js" {} + 2>/dev/null || find /home /opt /srv /usr/share/nginx /var/www \( -name node_modules -o -name .git \) -prune -o -name "index.html" -type f -exec grep -l "index-B4Hc2EN5.js" {} + 2>/dev/null || true)
-            TARGETS=""
-            for F in $FOUND_FILES; do
-              D=$(dirname "$F")
-              case " $TARGETS " in
-                *" $D "*) ;;
-                *) TARGETS="$TARGETS $D" ;;
-              esac
-            done
-            if [ -n "$NGINX_ROOT" ]; then
-              case " $TARGETS " in
-                *" $NGINX_ROOT "*) ;;
-                *) TARGETS="$TARGETS $NGINX_ROOT" ;;
-              esac
+            if sudo -n true 2>/dev/null; then
+              USE_SUDO="sudo -n"
+            else
+              USE_SUDO=""
             fi
+
+            echo "=== Nginx config ==="
+            $USE_SUDO grep -rnE "server_name|root |proxy_pass" /etc/nginx/sites-enabled /etc/nginx/conf.d /etc/nginx/nginx.conf 2>/dev/null || true
+
+            NGINX_CONF=$($USE_SUDO nginx -T 2>/dev/null || $USE_SUDO cat /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf /etc/nginx/nginx.conf 2>/dev/null || true)
+
+            NGINX_ROOTS=$(printf "%s\n" "$NGINX_CONF" | awk '\''
+              BEGIN { in_srv=0; depth=0; has_name=0; root_dir=""; loc_root=""; in_loc_root=0; in_sname=0 }
+              {
+                line = $0
+                sub(/\r$/, "", line)
+                sub(/#.*/, "", line)
+                if (!in_srv && line ~ /^[[:space:]]*server([[:space:]]*\{|$)/) {
+                  in_srv = 1; depth = 0; has_name = 0; root_dir = ""; loc_root = ""; in_loc_root = 0; in_sname = 0
+                }
+                if (in_srv) {
+                  tmp = line; opens = gsub(/\{/, "{", tmp)
+                  tmp = line; closes = gsub(/\}/, "}", tmp)
+                  if (depth == 1 && (line ~ /^[[:space:]]*server_name([[:space:]]|$)/ || in_sname)) {
+                    n = split(line, toks, /[[:space:]]+/)
+                    for (i = 1; i <= n; i++) {
+                      t = toks[i]; sub(/;.*$/, "", t)
+                      if (t == "raevsi.cl" || t == "www.raevsi.cl") has_name = 1
+                    }
+                    in_sname = (line !~ /;/)
+                  }
+                  if (depth == 1 && line ~ /^[[:space:]]*root[[:space:]]+/) {
+                    n = split(line, rtoks, /[[:space:]]+/)
+                    for (i = 1; i <= n; i++) {
+                      if (rtoks[i] == "root" && i < n) {
+                        r = rtoks[i + 1]; sub(/;.*$/, "", r)
+                        if (r != "") root_dir = r
+                      }
+                    }
+                  }
+                  if (depth == 1 && line ~ /^[[:space:]]*location[[:space:]]+\/[[:space:]]*\{/) {
+                    in_loc_root = 1
+                  }
+                  if (depth == 2 && in_loc_root && line ~ /^[[:space:]]*root[[:space:]]+/) {
+                    n = split(line, rtoks, /[[:space:]]+/)
+                    for (i = 1; i <= n; i++) {
+                      if (rtoks[i] == "root" && i < n) {
+                        r = rtoks[i + 1]; sub(/;.*$/, "", r)
+                        if (r != "") loc_root = r
+                      }
+                    }
+                  }
+                  depth = depth + opens - closes
+                  if (depth < 2) in_loc_root = 0
+                  if (depth <= 0 && opens + closes > 0) {
+                    chosen = (root_dir != "") ? root_dir : loc_root
+                    if (has_name && chosen != "") print chosen
+                    in_srv = 0; depth = 0; in_loc_root = 0; in_sname = 0
+                  }
+                }
+              }
+            '\'' | awk '\''NF && !seen[$0]++'\'' || true)
+
+            TARGETS="$NGINX_ROOTS"
             if [ -z "$TARGETS" ]; then
               TARGETS="/var/www/www.raevsi.cl"
             fi
 
             for TARGET in $TARGETS; do
+              case "$TARGET" in
+                ""|"/"|"/var/www"|"/var/www/certbot"|*/frontend/dist*|*appbpch*|*appmottus*|*democolegio*|*inkjet*|*santamena*|*tridente*|*studiobj*|*metodofr*|*vynko*|*transturama*|*agendamasquepro*)
+                  echo "ERROR: Refusing unsafe target directory: $TARGET"
+                  exit 1
+                  ;;
+              esac
+              if echo "$TARGET" | grep -Eq "raevsi\.cl" && ! echo "$TARGET" | grep -Eq "(^|/)(www\.)?raevsi\.cl(/|$)"; then
+                echo "ERROR: Refusing subdomain target directory: $TARGET"
+                exit 1
+              fi
+
               echo "Deploying dist to: $TARGET"
-              if sudo -n true 2>/dev/null; then
-                sudo mkdir -p "$TARGET"
-                sudo find "$TARGET" -mindepth 1 -maxdepth 1 ! -name ".git" -exec rm -rf {} +
-                sudo cp -rf /tmp/raevsi-dist/. "$TARGET/"
-                sudo chown -R www-data:www-data "$TARGET" 2>/dev/null || true
-                sudo systemctl reload nginx 2>/dev/null || true
+              if [ -n "$USE_SUDO" ]; then
+                sudo -n mkdir -p "$TARGET"
+                sudo -n find "$TARGET" -mindepth 1 -maxdepth 1 ! -name ".git" -exec rm -rf {} +
+                sudo -n cp -rf /tmp/raevsi-dist/. "$TARGET/"
+                sudo -n chown -R www-data:www-data "$TARGET" 2>/dev/null || true
+                sudo -n systemctl reload nginx 2>/dev/null || true
               else
-                mkdir -p "$TARGET" && find "$TARGET" -mindepth 1 -maxdepth 1 ! -name ".git" -exec rm -rf {} + && cp -rf /tmp/raevsi-dist/. "$TARGET/" || echo "Failed to write $TARGET"
+                mkdir -p "$TARGET"
+                find "$TARGET" -mindepth 1 -maxdepth 1 ! -name ".git" -exec rm -rf {} +
+                cp -rf /tmp/raevsi-dist/. "$TARGET/"
               fi
             done
             rm -rf /tmp/raevsi-dist
