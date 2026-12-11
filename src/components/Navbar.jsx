@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 const NAV_ITEMS = [
+  { id: "inicio", label: "Inicio" },
   { id: "quienes-somos", label: "Quiénes somos" },
   { id: "proyectos", label: "Proyectos" },
   { id: "soluciones", label: "Soluciones" }

@@ -2,7 +2,7 @@ export const contactInfo = {
   company: "RAEV Soluciones Informáticas",
   founder: "Roderick Espinoza",
   founderTitle: "Ingeniero Informático · Fundador",
-  email: "roderick.espinoza@raevsi.cl",
+  email: "roderick.espinoza@gmail.com",
   phoneDisplay: "+56 9 8424 6656",
   phoneHref: "tel:+56984246656",
   whatsappHeroUrl:
@@ -54,12 +54,12 @@ export const projects = [
     logo: "assets/clients/inkjet.webp",
     width: 228,
     height: 220,
-    category: "SaaS Ticketera & Web",
+    category: "SaaS Órdenes de Trabajo & Web",
     problem:
-      "Soporte técnico en terreno dependiente de órdenes y registros en papel.",
+      "Órdenes de trabajo en terreno gestionadas en papel con pérdida de trazabilidad.",
     description:
-      "Plataforma SaaS tipo ticketera para gestionar y resolver problemas técnicos en terreno eliminando el papel, además de su sitio web corporativo.",
-    tags: ["SaaS Ticketera", "Terreno sin Papel", "Web Corporativa"]
+      "Aplicación SaaS para los técnicos donde se elimina el papel y las órdenes de trabajo pasan a formato digital, además de su página web corporativa y consultoría para proyectos informáticos.",
+    tags: ["App Técnicos", "Órdenes Digitales", "Cero Papel", "Web & Consultoría"]
   },
   {
     name: "Distribuidora Santamena",
