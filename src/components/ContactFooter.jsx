@@ -1,28 +1,31 @@
-export default function Footer() {
+import { contactInfo } from "../data/siteData";
+
+export default function ContactFooter() {
   return (
-    <footer className="footer">
+    <footer className="footer" id="contacto">
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
             <span className="brand-logo brand-logo-sm">
               <img
                 src="logo-raev.webp"
-                alt="RAEV Soluciones Informáticas"
-                width="64"
-                height="64"
+                alt={contactInfo.company}
+                width="60"
+                height="60"
                 loading="lazy"
               />
             </span>
             <div>
-              <h3>RAEV Soluciones Informática</h3>
+              <h3>{contactInfo.company}</h3>
               <p className="footer-tagline">
-                Ingeniería de Software, IA y Productos Digitales
+                Software a medida, plataformas SaaS, automatización e IA con
+                atención directa 1:1.
               </p>
             </div>
           </div>
 
           <div className="footer-contact">
-            <h4>Contacto</h4>
+            <h4>Contacto Directo</h4>
             <ul className="footer-contact-list">
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -31,7 +34,7 @@ export default function Footer() {
                     fill="currentColor"
                   />
                 </svg>
-                <span>La Tirana 2274, San Bernardo</span>
+                <span>{contactInfo.location}</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -40,7 +43,7 @@ export default function Footer() {
                     fill="currentColor"
                   />
                 </svg>
-                <a href="tel:+56957506638">+56 9 5750 6638</a>
+                <a href={contactInfo.phoneHref}>{contactInfo.phoneDisplay}</a>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -49,18 +52,39 @@ export default function Footer() {
                     fill="currentColor"
                   />
                 </svg>
-                <a href="mailto:roderick.espinoza@gmail.com">
-                  roderick.espinoza@gmail.com
-                </a>
+                <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
               </li>
             </ul>
           </div>
 
           <div className="footer-social">
             <h4>Canales</h4>
-            <nav className="social-links" aria-label="Redes sociales">
+            <nav className="social-links" aria-label="Canales de contacto">
               <a
-                href="https://www.linkedin.com/in/roderick-e-v/"
+                href={contactInfo.whatsappHeroUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M20.5 3.5A11 11 0 0 0 3.3 16.7L2 22l5.4-1.3a11 11 0 1 0 13.1-17.2Zm-8.5 17a9.1 9.1 0 0 1-4.6-1.2l-.3-.2-3.2.8.9-3.1-.2-.3a9 9 0 1 1 7.4 4Zm5-6.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.3.2-.6.1a7.2 7.2 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.5-.6.2-.4c.1-.2 0-.4 0-.6l-.9-2.2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.8 1.2 3.2 1.4 3.4 2.3 3.5 5.5 4.9c.8.3 1.4.5 1.9.7.8.2 1.5.2 2 .1.7-.1 1.8-.8 2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+              <a href={`mailto:${contactInfo.email}`} aria-label="Correo">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v.4L12 13 3 6.4V6Zm0 3.1V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9.1l-8.4 6a1 1 0 0 1-1.2 0L3 9.1Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>Correo</span>
+              </a>
+              <a
+                href={contactInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -74,7 +98,7 @@ export default function Footer() {
                 <span>LinkedIn</span>
               </a>
               <a
-                href="https://www.instagram.com/raev_soluciones_informatica/"
+                href={contactInfo.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -87,36 +111,15 @@ export default function Footer() {
                 </svg>
                 <span>Instagram</span>
               </a>
-              <a
-                href="https://wa.me/56957506638"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path
-                    d="M20.5 3.5A11 11 0 0 0 3.3 16.7L2 22l5.4-1.3a11 11 0 1 0 13.1-17.2Zm-8.5 17a9.1 9.1 0 0 1-4.6-1.2l-.3-.2-3.2.8.9-3.1-.2-.3a9 9 0 1 1 7.4 4Zm5-6.7c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.3.2-.6.1a7.2 7.2 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.9c-.2-.3 0-.5.1-.7l.5-.6.2-.4c.1-.2 0-.4 0-.6l-.9-2.2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.8 1.2 3.2 1.4 3.4 2.3 3.5 5.5 4.9c.8.3 1.4.5 1.9.7.8.2 1.5.2 2 .1.7-.1 1.8-.8 2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <span>WhatsApp</span>
-              </a>
-              <a href="mailto:roderick.espinoza@gmail.com" aria-label="Correo">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path
-                    d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v.4L12 13 3 6.4V6Zm0 3.1V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9.1l-8.4 6a1 1 0 0 1-1.2 0L3 9.1Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                <span>Correo</span>
-              </a>
             </nav>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 RAEV Soluciones Informática. Todos los derechos reservados.</p>
-          <p>San Bernardo · Santiago, Chile</p>
+          <p>
+            © 2026 {contactInfo.company} · {contactInfo.founder}
+          </p>
+          <p>{contactInfo.location}</p>
         </div>
       </div>
     </footer>

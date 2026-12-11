@@ -1,5 +1,11 @@
 import { useState } from "react";
 
+const NAV_ITEMS = [
+  { id: "quienes-somos", label: "Quiénes somos" },
+  { id: "proyectos", label: "Proyectos" },
+  { id: "soluciones", label: "Soluciones" }
+];
+
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -17,24 +23,26 @@ export default function Navbar() {
         <a
           href="#inicio"
           className="brand"
-          aria-label="Ir al inicio de RAEV Soluciones Informática"
+          aria-label="Ir al inicio de RAEV Soluciones Informáticas"
+          onClick={closeMenu}
         >
           <span className="brand-logo">
             <img
               src="logo-raev.webp"
               alt="RAEV Soluciones Informáticas"
-              width="68"
-              height="68"
+              width="64"
+              height="64"
               loading="eager"
             />
           </span>
+          <span className="brand-text">RAEV Soluciones</span>
         </a>
 
         <button
           className="menu-toggle"
           id="menuToggle"
           type="button"
-          aria-label="Abrir menú"
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={menuOpen}
           aria-controls="navMenu"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -49,33 +57,23 @@ export default function Navbar() {
           id="navMenu"
           aria-label="Navegación principal"
         >
-          <a href="#quienes-somos" onClick={() => handleNavClick("quienes-somos")}>
-            Quiénes somos
-          </a>
-          <a href="#servicios" onClick={() => handleNavClick("servicios")}>
-            Servicios
-          </a>
-          <a href="#tecnologias" onClick={() => handleNavClick("tecnologias")}>
-            Tecnologías
-          </a>
-          <a href="#proyectos" onClick={() => handleNavClick("proyectos")}>
-            Proyectos
-          </a>
-          <a href="#proceso" onClick={() => handleNavClick("proceso")}>
-            Proceso
-          </a>
-          <a href="#faq" onClick={() => handleNavClick("faq")}>
-            Preguntas
-          </a>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={() => handleNavClick(item.id)}
+            >
+              {item.label}
+            </a>
+          ))}
+
           <a
-            href="https://wa.me/56984246656?text=Hola%20Roderick%2C%20quiero%20solicitar%20informaci%C3%B3n%20de%20servicios."
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contacto"
             className="nav-cta"
-            onClick={closeMenu}
+            onClick={() => handleNavClick("contacto")}
           >
             <span className="status-dot" aria-hidden="true" />
-            WhatsApp
+            Contactar
           </a>
         </nav>
       </div>

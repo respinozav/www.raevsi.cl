@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 
-const CARD_SELECTOR =
-  ".service-card, .client-card, .stat-card, .timeline-step, .about-card, .faq-item";
+const CARD_SELECTOR = ".project-card, .solution-card, .about-card";
 
 export function useIntersectionFade() {
   useEffect(() => {
@@ -9,7 +8,14 @@ export function useIntersectionFade() {
     let navigatingId = null;
     let navTimeout = null;
 
-    // Observer de entrada: activa la animación cuando la sección entra con margen seguro
+    // Marca inmediatamente las secciones visibles al cargar (ej. enlaces con #hash)
+    sections.forEach((sec) => {
+      const rect = sec.getBoundingClientRect();
+      if (sec.id === "inicio" || rect.top < window.innerHeight * 0.92) {
+        sec.classList.add("in-view");
+      }
+    });
+
     const enterObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -31,7 +37,6 @@ export function useIntersectionFade() {
       { threshold: 0.04, rootMargin: "-4% 0px -4% 0px" }
     );
 
-    // Observer de salida con histéresis (+140px) para evitar cualquier pestañeo en los bordes
     const exitObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

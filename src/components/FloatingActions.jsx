@@ -1,4 +1,5 @@
 import { useBackToTop } from "../hooks/useBackToTop";
+import { contactInfo } from "../data/siteData";
 
 export default function FloatingActions() {
   const showBackToTop = useBackToTop(420);
@@ -16,7 +17,7 @@ export default function FloatingActions() {
       </button>
 
       <a
-        href="https://wa.me/56984246656?text=Hola%20Roderick%2C%20quiero%20hablar%20sobre%20un%20proyecto."
+        href={contactInfo.whatsappHeroUrl}
         className="floating-whatsapp"
         target="_blank"
         rel="noopener noreferrer"

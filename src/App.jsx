@@ -1,44 +1,52 @@
-import Scene3D from "./components/Scene3D";
+import { lazy, Suspense, useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
-import HeroSection from "./components/HeroSection";
-import AboutSection from "./components/AboutSection";
-import ServicesSection from "./components/ServicesSection";
-import TechnologiesSection from "./components/TechnologiesSection";
-import ClientsSection from "./components/ClientsSection";
-import WhyRaevSection from "./components/WhyRaevSection";
-import ProcessSection from "./components/ProcessSection";
-import FaqSection from "./components/FaqSection";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Projects from "./components/Projects";
+import SolutionsTech from "./components/SolutionsTech";
+import ContactFooter from "./components/ContactFooter";
 import FloatingActions from "./components/FloatingActions";
-import Footer from "./components/Footer";
 import { useIntersectionFade } from "./hooks/useIntersectionFade";
-import { landingService } from "./services/landingService";
+
+const Scene3D = lazy(() => import("./components/Scene3D"));
 
 export default function App() {
   useIntersectionFade();
-  const { services, technologies, clients, workflow, faqs } =
-    landingService.getStaticContent();
+  const [mountScene, setMountScene] = useState(false);
+
+  useEffect(() => {
+    // Carga diferida de Three.js para no bloquear hidratación ni LCP
+    if ("requestIdleCallback" in window) {
+      const idleId = window.requestIdleCallback(() => setMountScene(true), {
+        timeout: 800
+      });
+      return () => window.cancelIdleCallback(idleId);
+    }
+    const timer = window.setTimeout(() => setMountScene(true), 120);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <>
-      <Scene3D />
+      {mountScene ? (
+        <Suspense fallback={null}>
+          <Scene3D />
+        </Suspense>
+      ) : null}
       <div className="bg-grid" aria-hidden="true" />
       <div className="bg-ambient" aria-hidden="true" />
 
       <Navbar />
 
       <main>
-        <HeroSection />
-        <AboutSection />
-        <ServicesSection services={services} />
-        <TechnologiesSection technologies={technologies} />
-        <ClientsSection clients={clients} />
-        <WhyRaevSection />
-        <ProcessSection workflow={workflow} />
-        <FaqSection faqs={faqs} />
+        <Hero />
+        <About />
+        <Projects />
+        <SolutionsTech />
       </main>
 
       <FloatingActions />
-      <Footer />
+      <ContactFooter />
     </>
   );
 }
