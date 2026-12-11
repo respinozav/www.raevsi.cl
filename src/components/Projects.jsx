@@ -1,4 +1,4 @@
-import { projects } from "../data/siteData";
+import { moreClients, projects } from "../data/siteData";
 
 export default function Projects() {
   return (
@@ -6,7 +6,7 @@ export default function Projects() {
       <div className="container">
         <div className="section-heading center fade-up">
           <p className="eyebrow">Casos en Producción</p>
-          <h2>Proyectos Destacados</h2>
+          <h2>Proyectos y Clientes Destacados</h2>
           <p>
             Plataformas reales operando hoy en empresas y pymes, resolviendo
             cuellos de botella comerciales y operativos.
@@ -41,7 +41,10 @@ export default function Projects() {
               </div>
 
               <div className="project-footer">
-                <ul className="project-tags" aria-label={`Tecnologías en ${project.name}`}>
+                <ul
+                  className="project-tags"
+                  aria-label={`Tecnologías en ${project.name}`}
+                >
                   {project.tags.map((tag) => (
                     <li key={tag}>{tag}</li>
                   ))}
@@ -59,6 +62,38 @@ export default function Projects() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="more-clients fade-up">
+          <h3 className="more-clients-title">
+            Más empresas que confían en nuestras soluciones
+          </h3>
+          <div className="more-clients-grid">
+            {moreClients.map((client) => (
+              <a
+                className="more-client-card"
+                href={client.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                key={client.domain}
+              >
+                <div className="more-client-logo">
+                  <img
+                    className={client.rounded ? "client-logo-rounded" : undefined}
+                    src={client.logo}
+                    alt={`Logo ${client.name}`}
+                    width={client.width}
+                    height={client.height}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="more-client-meta">
+                  <strong>{client.name}</strong>
+                  <span>{client.domain} ↗</span>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -525,6 +525,7 @@ h3 {
 
 .about-card,
 .project-card,
+.more-client-card,
 .solution-card {
   position: relative;
   overflow: hidden;
@@ -538,6 +539,7 @@ h3 {
 
 .about-card::before,
 .project-card::before,
+.more-client-card::before,
 .solution-card::before {
   content: "";
   position: absolute;
@@ -555,6 +557,8 @@ h3 {
 
 .about-card:hover,
 .project-card:hover,
+.more-client-card:hover,
+.more-client-card:focus-visible,
 .solution-card:hover {
   transform: translateY(-4px);
   border-color: var(--color-border-hover);
@@ -563,6 +567,7 @@ h3 {
 
 .about-card:hover::before,
 .project-card:hover::before,
+.more-client-card:hover::before,
 .solution-card:hover::before {
   opacity: 1;
 }
@@ -757,6 +762,76 @@ h3 {
 .project-link:focus-visible {
   color: #ffffff;
   transform: translateX(3px);
+}
+
+.more-clients {
+  margin-top: 2.5rem;
+}
+
+.more-clients-title {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.01em;
+}
+
+.more-clients-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.more-client-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+}
+
+.more-client-logo {
+  width: 68px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(248, 250, 252, 0.97);
+  padding: 7px 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.more-client-logo img {
+  max-width: 100%;
+  max-height: 38px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.client-logo-rounded {
+  border-radius: 8px;
+}
+
+.more-client-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.more-client-meta strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-heading);
+}
+
+.more-client-meta span {
+  font-size: 0.84rem;
+  color: var(--color-cyan);
+  font-weight: 500;
 }
 
 /* ================= SOLUCIONES & TECNOLOGÍA (3 PILARES) ================= */
@@ -1106,6 +1181,7 @@ html.js-anim .section:not(#inicio).in-view .fade-up {
   }
 
   .projects-grid,
+  .more-clients-grid,
   .solutions-grid,
   .hero-metrics,
   .footer-grid {

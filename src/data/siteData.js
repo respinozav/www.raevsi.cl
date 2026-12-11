@@ -73,6 +73,42 @@ export const projects = [
   }
 ];
 
+export const moreClients = [
+  {
+    name: "Bioplast Chile",
+    domain: "bioplastchile.cl",
+    url: "https://www.bioplastchile.cl/",
+    logo: "assets/clients/bioplast.webp",
+    width: 420,
+    height: 148
+  },
+  {
+    name: "Método FR",
+    domain: "metodofr.cl",
+    url: "https://www.metodofr.cl/",
+    logo: "assets/clients/metodofr.webp",
+    width: 220,
+    height: 220,
+    rounded: true
+  },
+  {
+    name: "Transturama",
+    domain: "transturama.cl",
+    url: "https://transturama.cl/",
+    logo: "assets/clients/transturama.webp",
+    width: 217,
+    height: 220
+  },
+  {
+    name: "Inkjet Print Chile",
+    domain: "inkjetprintchile.cl",
+    url: "https://www.inkjetprintchile.cl/",
+    logo: "assets/clients/inkjet.webp",
+    width: 228,
+    height: 220
+  }
+];
+
 export const solutions = [
   {
     id: "software-saas",

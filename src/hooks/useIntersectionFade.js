@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const CARD_SELECTOR = ".project-card, .solution-card, .about-card";
+const CARD_SELECTOR = ".project-card, .more-client-card, .solution-card, .about-card";
 
 export function useIntersectionFade() {
   useEffect(() => {
