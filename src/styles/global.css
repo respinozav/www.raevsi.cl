@@ -758,6 +758,18 @@ h3 {
   transition: transform var(--transition), color var(--transition);
 }
 
+.project-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.project-link-muted {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
 .project-link:hover,
 .project-link:focus-visible {
   color: #ffffff;
@@ -824,14 +836,22 @@ h3 {
 
 .more-client-meta strong {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: var(--color-heading);
 }
 
-.more-client-meta span {
+.more-client-desc {
+  font-size: 0.88rem;
+  color: var(--color-text);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.more-client-url {
   font-size: 0.84rem;
   color: var(--color-cyan);
   font-weight: 500;
+  margin-top: 4px;
 }
 
 /* ================= SOLUCIONES & TECNOLOGÍA (3 PILARES) ================= */

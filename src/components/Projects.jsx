@@ -1,4 +1,4 @@
-import { moreClients, projects } from "../data/siteData";
+import { projects, webConsultancyClients } from "../data/siteData";
 
 export default function Projects() {
   return (
@@ -8,8 +8,8 @@ export default function Projects() {
           <p className="eyebrow">Casos en Producción</p>
           <h2>Proyectos y Clientes Destacados</h2>
           <p>
-            Plataformas reales operando hoy en empresas y pymes, resolviendo
-            cuellos de botella comerciales y operativos.
+            Plataformas SaaS, automatizaciones industriales, e-commerce B2B y
+            sitios web corporativos operando en empresas reales.
           </p>
         </div>
 
@@ -50,26 +50,37 @@ export default function Projects() {
                   ))}
                 </ul>
 
-                <a
-                  className="project-link"
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visitar ${project.name} en ${project.domain}`}
-                >
-                  Visitar sitio ↗
-                </a>
+                <div className="project-links">
+                  {project.secondaryUrl ? (
+                    <a
+                      className="project-link project-link-muted"
+                      href={project.secondaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.secondaryLabel} de ${project.name}`}
+                    >
+                      {project.secondaryLabel} ↗
+                    </a>
+                  ) : null}
+                  <a
+                    className="project-link"
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visitar ${project.name} en ${project.domain}`}
+                  >
+                    Visitar sitio ↗
+                  </a>
+                </div>
               </div>
             </article>
           ))}
         </div>
 
         <div className="more-clients fade-up">
-          <h3 className="more-clients-title">
-            Más empresas que confían en nuestras soluciones
-          </h3>
+          <h3 className="more-clients-title">Sitios Web &amp; Consultoría</h3>
           <div className="more-clients-grid">
-            {moreClients.map((client) => (
+            {webConsultancyClients.map((client) => (
               <a
                 className="more-client-card"
                 href={client.url}
@@ -88,8 +99,10 @@ export default function Projects() {
                   />
                 </div>
                 <div className="more-client-meta">
+                  <span className="project-category">{client.category}</span>
                   <strong>{client.name}</strong>
-                  <span>{client.domain} ↗</span>
+                  <p className="more-client-desc">{client.description}</p>
+                  <span className="more-client-url">{client.domain} ↗</span>
                 </div>
               </a>
             ))}

@@ -30,6 +30,38 @@ export const projects = [
     tags: ["E-commerce B2B", "API Defontana", "n8n", "Agente IA WhatsApp"]
   },
   {
+    name: "Bioplast Chile",
+    domain: "appbpch.raevsi.cl",
+    url: "https://appbpch.raevsi.cl",
+    secondaryUrl: "https://www.bioplastchile.cl/",
+    secondaryLabel: "Web corporativa",
+    logo: "assets/clients/bioplast.webp",
+    width: 420,
+    height: 148,
+    category: "Automatización Industrial & QR",
+    problem:
+      "Trazabilidad y control operativo en planta sin visibilidad instantánea.",
+    description:
+      "Automatización de la producción de plásticos en fábrica mediante lectores de códigos QR en tiempo real para control y seguimiento en planta.",
+    tags: ["Lectores QR", "Tiempo Real", "Automatización Planta"]
+  },
+  {
+    name: "Inkjet Print Chile",
+    domain: "app.inkjetprintchile.cl",
+    url: "https://app.inkjetprintchile.cl",
+    secondaryUrl: "https://www.inkjetprintchile.cl/",
+    secondaryLabel: "Web corporativa",
+    logo: "assets/clients/inkjet.webp",
+    width: 228,
+    height: 220,
+    category: "SaaS Ticketera & Web",
+    problem:
+      "Soporte técnico en terreno dependiente de órdenes y registros en papel.",
+    description:
+      "Plataforma SaaS tipo ticketera para gestionar y resolver problemas técnicos en terreno eliminando el papel, además de su sitio web corporativo.",
+    tags: ["SaaS Ticketera", "Terreno sin Papel", "Web Corporativa"]
+  },
+  {
     name: "Distribuidora Santamena",
     domain: "santamena.cl",
     url: "https://www.santamena.cl",
@@ -73,15 +105,7 @@ export const projects = [
   }
 ];
 
-export const moreClients = [
-  {
-    name: "Bioplast Chile",
-    domain: "bioplastchile.cl",
-    url: "https://www.bioplastchile.cl/",
-    logo: "assets/clients/bioplast.webp",
-    width: 420,
-    height: 148
-  },
+export const webConsultancyClients = [
   {
     name: "Método FR",
     domain: "metodofr.cl",
@@ -89,7 +113,10 @@ export const moreClients = [
     logo: "assets/clients/metodofr.webp",
     width: 220,
     height: 220,
-    rounded: true
+    rounded: true,
+    category: "Web & Consultoría",
+    description:
+      "Desarrollo de sitio web corporativo y proyectos de consultoría informática."
   },
   {
     name: "Transturama",
@@ -97,15 +124,10 @@ export const moreClients = [
     url: "https://transturama.cl/",
     logo: "assets/clients/transturama.webp",
     width: 217,
-    height: 220
-  },
-  {
-    name: "Inkjet Print Chile",
-    domain: "inkjetprintchile.cl",
-    url: "https://www.inkjetprintchile.cl/",
-    logo: "assets/clients/inkjet.webp",
-    width: 228,
-    height: 220
+    height: 220,
+    category: "Web & Consultoría",
+    description:
+      "Desarrollo de página web corporativa y asesoría tecnológica."
   }
 ];
 
