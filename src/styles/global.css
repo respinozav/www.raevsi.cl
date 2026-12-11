@@ -449,9 +449,9 @@ h3 {
   display: block;
   font-family: var(--font-display);
   color: var(--color-cyan);
-  font-size: 1.4rem;
+  font-size: 1.24rem;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   margin-bottom: 4px;
 }
 

@@ -3,7 +3,7 @@ import { contactInfo } from "../data/siteData";
 const ABOUT_HIGHLIGHTS = [
   "Trato directo 1:1 con el ingeniero, sin intermediarios comerciales",
   "Ingeniería de software escalable y código limpio listo para crecer",
-  "Arquitectura cloud en AWS diseñada para alta disponibilidad",
+  "Arquitectura cloud escalable y despliegues CI/CD para alta disponibilidad",
   "Foco práctico en retorno de inversión para empresas y pymes"
 ];
 
@@ -24,8 +24,8 @@ export default function About() {
           <p>
             Trabajas directamente con quien diseña, programa y despliega tu
             plataforma: sin capas intermedias, con comunicación transparente,
-            arquitectura cloud en AWS e integraciones reales con tus sistemas
-            actuales.
+            arquitectura cloud escalable, despliegues CI/CD e integraciones
+            reales con tus sistemas actuales.
           </p>
         </div>
 

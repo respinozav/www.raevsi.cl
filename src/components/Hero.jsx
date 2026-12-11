@@ -20,7 +20,7 @@ export default function Hero() {
             Artificial en Santiago, Chile
           </h1>
           <p className="hero-subtitle">
-            Creamos sistemas empresariales, automatizaciones con n8n e
+            Creamos sistemas empresariales, automatización de procesos e
             integración de Inteligencia Artificial orientados a resultados reales
             y trato directo 1:1 para empresas y pymes.
           </p>
@@ -49,12 +49,12 @@ export default function Hero() {
               <span>Trato directo con el ingeniero</span>
             </li>
             <li>
-              <strong>AWS</strong>
-              <span>Arquitectura cloud escalable</span>
+              <strong>Cloud &amp; CI/CD</strong>
+              <span>Arquitectura escalable y despliegues continuos</span>
             </li>
             <li>
-              <strong>IA &amp; n8n</strong>
-              <span>Automatización en producción</span>
+              <strong>Automatización e IA</strong>
+              <span>Soluciones inteligentes en producción</span>
             </li>
           </ul>
         </div>
